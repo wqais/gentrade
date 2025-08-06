@@ -1,0 +1,26 @@
+# Python virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Local data files - DO NOT COMMIT LARGE DATASETS
+trade_data/
+
+# Log files
+logs/
+*.log
+
+# IDE and editor specific files
+.vscode/
+.idea/
+*.swp
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# SQL files
+*.sql
+
+# env files
+.env

@@ -1,0 +1,276 @@
+/* 1. Theme Variables & Base Styles
+/* ========================================================================== */
+:root {
+    /* Color Palette */
+    --background-dark: #131722; /* Deep, dark blue */
+    --background-medium: #1e222d; /* Lighter panel background */
+    --background-light: #2a2e39;  /* Hover/active background */
+    --border-color: #444;        /* Subtle borders */
+    --text-primary: #d1d4dc;     /* Main text color */
+    --text-secondary: #8c8f94;   /* Dimmer, less important text */
+    --color-up: #26a69a;         /* Green for positive change */
+    --color-down: #ef5350;       /* Red for negative change */
+    --color-accent: #2962ff;     /* Blue for highlights and actions */
+
+    /* Typography */
+    --font-primary: 'Roboto', sans-serif;
+    --font-monospace: 'Roboto Mono', monospace;
+
+    /* Spacing */
+    --padding-base: 1.5rem;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background-dark);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background-medium);
+}
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* 2. Main Layout
+/* ========================================================================== */
+
+.main-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.watchlist {
+  width: 320px; 
+  background-color: var(--background-medium);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column; 
+}
+
+.content {
+  flex: 1; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--padding-base);
+  overflow: hidden; 
+}
+
+/* 3. Watchlist & Sidebar
+/* ========================================================================== */
+
+.watchlist h2 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    padding: var(--padding-base);
+    margin: 0;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    text-align: left;
+}
+
+.watchlist ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto; 
+    flex-grow: 1;
+    padding: 0.75rem; 
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; 
+}
+
+.watchlist li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid transparent; 
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.watchlist li:hover {
+    background-color: var(--background-light);
+}
+
+.watchlist li.active {
+    background-color: var(--background-light);
+    border: 1px solid var(--color-accent);
+}
+
+.stock-symbol {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.stock-value {
+    font-family: var(--font-monospace);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-up); 
+    min-width: 90px;
+    text-align: right;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    background-color: rgba(38, 166, 154, 0.15); 
+}
+
+.stock-value.down {
+    color: var(--color-down);
+    background-color: rgba(239, 83, 80, 0.15); /* Faded red background */
+}
+
+/* 4. Main Content Area & Chart
+/* ========================================================================== */
+
+.chart-container {
+    width: 100%;
+    height: 100%;
+}
+
+/* Placeholder for when no chart is selected */
+.placeholder, .loading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.placeholder h3 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+/* Navbar styles */
+.navbar {
+  display: flex;
+  background: var(--background-medium);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 2rem;
+  height: 56px;
+  align-items: center;
+  gap: 2rem;
+}
+.nav-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-link.active,
+.nav-link:hover {
+  color: var(--text-primary);
+  background: var(--background-light);
+}
+
+/* Trade Page */
+.trade-form-container {
+  background: var(--background-medium);
+  padding: 2rem;
+  border-radius: 8px;
+  min-width: 320px;
+  max-width: 400px;
+  margin: auto;
+}
+.trade-form label {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+.trade-form input, .trade-form select {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background: var(--background-light);
+  color: var(--text-primary);
+}
+.trade-btn {
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+.trade-btn:disabled {
+  background: #888;
+  cursor: not-allowed;
+}
+.trade-status {
+  margin-top: 1rem;
+  color: var(--color-up);
+}
+.trade-warning {
+  margin-top: 1rem;
+  color: var(--color-down);
+}
+.live-price {
+  margin-top: 0.5rem;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+/* Portfolio Page */
+.portfolio-container {
+  background: var(--background-medium);
+  padding: 2rem;
+  border-radius: 8px;
+  min-width: 320px;
+  max-width: 700px;
+  margin: auto;
+}
+.portfolio-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+.portfolio-table th, .portfolio-table td {
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 1rem;
+  text-align: left;
+}
+.portfolio-table th {
+  background: var(--background-light);
+}
+.portfolio-table td {
+  color: var(--text-primary);
+}
+
+/* Profile Page */
+.placeholder {
+  background: var(--background-medium);
+  padding: 2rem;
+  border-radius: 8px;
+  min-width: 320px;
+  max-width: 400px;
+  margin: auto;
+}
